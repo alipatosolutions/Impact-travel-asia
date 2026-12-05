@@ -1,0 +1,5 @@
+node_modules/
+.astro/
+dist/
+.sites-runtime/
+.DS_Store
