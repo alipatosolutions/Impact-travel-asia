@@ -2,3 +2,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 label{font-size:14px}input,select,textarea{font-size:14px}.booking-note{font-size:12px}.tabs button{font-size:14px}.service-card p,.offer .meta,.offer-foot button,.about-reasons p,.footer-main>div>a:not(.brand),.footer-main p{font-size:14px}.fine,.footer-bottom{font-size:12px}
+
+.verified-stay{display:grid;grid-template-columns:1.6fr 1fr;gap:45px;padding-top:0}.verified-stay>div{background:var(--cream);border-radius:10px;padding:30px}.verified-stay p{font-size:15px;line-height:1.8;color:var(--muted)}.stay-location span{font-size:32px;color:var(--green)}.stay-location h3{margin-top:15px}.stay-location a{display:block;font-size:14px;margin-top:12px;overflow-wrap:anywhere}.footer-main a{overflow-wrap:anywhere}@media(max-width:720px){.verified-stay{grid-template-columns:1fr;gap:15px}.verified-stay h2{font-size:27px}}
