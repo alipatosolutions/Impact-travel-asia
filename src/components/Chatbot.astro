@@ -1,0 +1,67 @@
+<div class="chatbot" id="chatbot">
+  <button
+    type="button"
+    class="chat-launcher"
+    id="chat-toggle"
+    aria-expanded="false"
+    aria-controls="chat-panel"
+    aria-label="Open Impact Travel Asia chat assistant"
+  >
+    <span class="chat-launcher-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </span>
+    <span class="chat-launcher-label">Ask Cebu Assistant</span>
+    <span class="chat-dot" aria-hidden="true"></span>
+  </button>
+
+  <section
+    class="chat-panel"
+    id="chat-panel"
+    role="dialog"
+    aria-label="Impact Travel Asia Assistant"
+    aria-hidden="true"
+  >
+    <header class="chat-header">
+      <div class="chat-brand">
+        <img src="/assets/impact-travel-logo.jpg" alt="" width="36" height="36" />
+        <div>
+          <strong>Impact Travel Assistant</strong>
+          <span><i class="online-dot" aria-hidden="true"></i> Cebu rides, stays &amp; tours</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="chat-icon-btn" id="chat-reset" title="Restart conversation" aria-label="Restart conversation">↺</button>
+        <button type="button" class="chat-icon-btn" id="chat-close" title="Close chat" aria-label="Close chat">×</button>
+      </div>
+    </header>
+
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+    <div class="chat-quick" id="chat-quick" aria-label="Quick questions">
+      <button type="button" data-q="What Cebu tour packages and prices do you offer?">Cebu tours &amp; prices</button>
+      <button type="button" data-q="How much are car rentals in Cebu?">Car rentals</button>
+      <button type="button" data-q="Do you have motorcycle rentals in Cebu?">Motorcycles</button>
+      <button type="button" data-q="Tell me about Horizon 101 condo stays">Horizon 101 condos</button>
+      <button type="button" data-q="How much is airport transfer or van charter?">Transfers &amp; van</button>
+      <button type="button" data-q="How do I book or contact Impact Travel Asia?">How to book</button>
+    </div>
+
+    <form class="chat-form" id="chat-form">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Ask about cars, scooters, condos, or Cebu tours..."
+        autocomplete="off"
+        aria-label="Type your message"
+      />
+      <button type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </section>
+</div>
