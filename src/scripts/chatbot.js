@@ -181,7 +181,7 @@ function getReply(raw) {
 
   if (/(book|reserve|contact|phone|call|email|facebook|fb|message|address|where|location)/.test(q)) {
     return {
-      text: 'You can confirm availability and book directly with our Cebu team:\n• Facebook: Impact Travel Asia\n• Phone: +63 969 058 9854\n• Email: impacttravelasia@gmail.com\n• Base: Mango Avenue (Horizon 101), Cebu City, Philippines\nYou can also click "View details" or "Inquire" on any card to copy a pre-filled inquiry message!',
+      text: 'Choose "Book now" on any offer to try the online booking demo. Select "Ask about this offer" to copy a pre-filled inquiry.\nFor real bookings and availability, contact our Cebu team:\n• Facebook: Impact Travel Asia\n• Phone: +63 969 058 9854\n• Email: impacttravelasia@gmail.com\n• Base: Mango Avenue (Horizon 101), Cebu City, Philippines',
       actions: [
         { label: 'Message on Facebook ↗', href: FB_URL, external: true },
         { label: 'Call +63 969 058 9854', href: 'tel:+639690589854' },

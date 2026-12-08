@@ -1,0 +1,361 @@
+<dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title">
+  <div class="reservation-header">
+    <span class="reservation-demo">Booking demo</span>
+    <h2 id="booking-dialog-title" tabindex="-1" autofocus>Book your trip</h2>
+    <button class="close" type="button" data-close-booking aria-label="Close booking">×</button>
+    <ol class="reservation-steps" aria-label="Booking progress">
+      <li data-booking-step="details" aria-current="step">Trip details</li>
+      <li data-booking-step="review">Review</li>
+      <li data-booking-step="complete">Complete</li>
+    </ol>
+  </div>
+
+  <div class="reservation-layout">
+    <form class="reservation-flow" id="reservation-form" method="dialog">
+      <h3>Your trip details</h3>
+      <div class="reservation-fields">
+        <label><span id="reservation-start-label">Start date</span><input id="reservation-start" type="date" required /></label>
+        <label id="reservation-end-field"><span id="reservation-end-label">End date</span><input id="reservation-end" type="date" required /></label>
+        <label>Travelers<input id="reservation-travelers" type="number" min="1" step="1" required aria-describedby="reservation-traveler-note" /></label>
+        <p id="reservation-traveler-note" hidden></p>
+      </div>
+      <h3>Contact details</h3>
+      <div class="reservation-fields">
+        <label>Full name<input id="reservation-name" type="text" autocomplete="off" pattern=".*\S.*" placeholder="Jamie Santos" required /></label>
+        <label>Email address<input id="reservation-email" type="email" autocomplete="off" placeholder="jamie@example.com" required /></label>
+      </div>
+      <p class="reservation-note">Use sample contact details for this demo.</p>
+      <button class="button" type="submit">Review booking</button>
+    </form>
+
+    <section class="reservation-flow" id="reservation-review" hidden>
+      <h3 tabindex="-1">Review your trip</h3>
+      <dl class="reservation-review-list">
+        <div><dt>Travel dates</dt><dd id="reservation-review-dates"></dd></div>
+        <div><dt>Travelers</dt><dd id="reservation-review-travelers"></dd></div>
+        <div><dt>Booking contact</dt><dd><span id="reservation-review-name"></span><span id="reservation-review-email"></span></dd></div>
+      </dl>
+      <p class="reservation-note">This demo simulates confirmation without reserving a trip or taking payment.</p>
+      <button class="button" type="button" id="reservation-confirm">Confirm demo booking</button>
+      <button class="reservation-link" type="button" id="reservation-edit">Edit details</button>
+    </section>
+
+    <section class="reservation-flow reservation-complete" id="reservation-complete" hidden>
+      <span class="reservation-check" aria-hidden="true">✓</span>
+      <h3 tabindex="-1">Demo booking complete</h3>
+      <p>You’ve completed the booking preview. Explore another offer or send an inquiry to check availability for a real trip.</p>
+      <button class="button" type="button" data-close-booking>Keep exploring</button>
+    </section>
+
+    <aside class="reservation-summary" aria-label="Booking summary">
+      <img id="reservation-image" alt="" width="400" height="220" />
+      <div class="reservation-summary-body">
+        <p class="reservation-location" id="reservation-location"></p>
+        <h3 id="reservation-offer"></h3>
+        <p class="reservation-meta" id="reservation-meta"></p>
+        <p class="reservation-dates" id="reservation-summary-dates" hidden></p>
+        <div class="reservation-pricing" aria-live="polite" aria-atomic="true">
+          <p id="reservation-rate"></p>
+          <div class="reservation-total">
+            <span>Estimated total</span>
+            <strong id="reservation-total">—</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="reservation-footer">
+    <button class="reservation-link" type="button" id="reservation-inquiry">Ask about this offer</button>
+  </div>
+</dialog>
+
+<style>
+  .booking-dialog {
+    width: min(800px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border-radius: 18px;
+    color: var(--ink);
+  }
+
+  .booking-dialog [hidden] {
+    display: none;
+  }
+
+  .reservation-header {
+    position: relative;
+    padding: 26px 30px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reservation-header .close {
+    top: 15px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--green);
+  }
+
+  .reservation-demo,
+  .reservation-location {
+    color: var(--green);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .reservation-demo {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #e8f0e9;
+  }
+
+  .reservation-header h2 {
+    margin: 8px 45px 12px 0;
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    line-height: 1.12;
+  }
+
+  .reservation-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .reservation-steps [aria-current="step"] {
+    color: var(--green);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .reservation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    align-items: start;
+    gap: 26px;
+    padding: 24px 30px 16px;
+  }
+
+  .reservation-flow h3,
+  .reservation-summary h3 {
+    margin: 0 0 12px;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .reservation-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .reservation-fields label {
+    min-width: 0;
+  }
+
+  .reservation-fields input {
+    min-width: 0;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  #reservation-traveler-note {
+    grid-column: 1 / -1;
+    margin: -4px 0 0;
+  }
+
+  .reservation-note,
+  #reservation-traveler-note,
+  .reservation-meta,
+  .reservation-dates,
+  #reservation-rate {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .reservation-note {
+    margin: 0;
+  }
+
+  .reservation-summary {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+  }
+
+  .reservation-summary img {
+    display: block;
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+  }
+
+  .reservation-summary-body {
+    padding: 16px;
+  }
+
+  .reservation-location,
+  .reservation-meta,
+  .reservation-dates {
+    margin: 0;
+  }
+
+  .reservation-summary h3 {
+    margin: 4px 0;
+  }
+
+  .reservation-dates {
+    margin-top: 10px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .reservation-pricing {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #d3ded5;
+  }
+
+  #reservation-rate {
+    margin: 0 0 4px;
+  }
+
+  .reservation-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .reservation-total strong {
+    color: var(--green);
+    font-size: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .reservation-link {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reservation-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 30px 14px;
+  }
+
+  #reservation-edit {
+    display: block;
+    margin-inline: auto;
+  }
+
+  .reservation-review-list {
+    margin: 0 0 16px;
+  }
+
+  .reservation-review-list div {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reservation-review-list dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .reservation-review-list dd {
+    margin: 3px 0 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .reservation-review-list dd span {
+    display: block;
+  }
+
+  .reservation-complete p {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .reservation-check {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f0e9;
+    color: var(--green);
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 650px) {
+    .booking-dialog {
+      width: calc(100% - 20px);
+      max-height: calc(100% - 20px);
+    }
+
+    .reservation-header {
+      padding: 20px 16px 16px;
+    }
+
+    .reservation-header .close {
+      right: 12px;
+    }
+
+    .reservation-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding: 16px;
+    }
+
+    .reservation-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-row: 1;
+    }
+
+    .reservation-summary img {
+      display: none;
+    }
+
+    .reservation-summary-body {
+      padding: 12px;
+    }
+
+    .reservation-footer {
+      padding: 0 16px 10px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .reservation-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
